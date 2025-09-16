@@ -101,6 +101,9 @@ public:
 
 
 
+
+
+
 	void Print()
 	{
 		cout << " model: " << model << endl;
@@ -111,11 +114,27 @@ public:
 
 	}
 
+	Car(const Car& obj)
+	{
+		model = new char[strlen(obj.model + 1)];
+		strcpy_s(model, strlen(obj.model) + 1, obj.model);
+		country = new char[strlen(obj.country + 1)];
+		strcpy_s(country, strlen(obj.country) + 1, obj.country);
+		color = new char[strlen(obj.color + 1)];
+		strcpy_s(color, strlen(obj.color) + 1, obj.color);
+		year = obj.year;
+		price = obj.price;
+		cout << "Copy constructor: ";
+	}
+
 };
+
 
 
 int main()
 {
 	Car obj("Tesla Model S", "USA", "Red", 2022, 79.999);
+	obj.Print();
+	Car obj1 = obj;
 	obj.Print();
 }
